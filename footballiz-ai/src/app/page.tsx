@@ -1,28 +1,31 @@
-const players = [
-  { _id: "1", player: "Lionel Messi", squad: "Inter Miami", position: "FW" },
-  { _id: "2", player: "Cristiano Ronaldo", squad: "Al Nassr", position: "FW" },
-  { _id: "3", player: "Kevin De Bruyne", squad: "Man City", position: "MF" },
-];
+import Player from "@/components/Intro"; // or HeroMinimal
+import Features from "@/components/Features";
+import { PlayerCard } from "@/components/PlayerCard"; // from earlier
 
+export default async function HomePage() {
+  const hotPlayers = [
+    { id: "haaland", name: "Erling Haaland", club: "Man City" },
+    { id: "bellingham", name: "Jude Bellingham", club: "Real Madrid" },
+    { id: "mbappe", name: "Kylian Mbappé", club: "Real Madrid" },
+    { id: "palmer", name: "Cole Palmer", club: "Chelsea" },
+  ];
 
-
-export default function HomePage() {
   return (
-    <main className="max-w-2xl mx-auto p-8">
-      <h1 className="text-3xl font-bold text-blue-800 mb-2">Footbaliz</h1>
-      <p className="text-lg text-gray-600 mb-6">
-        Analyze and compare football players with AI insights.
-      </p>
-      <h2 className="text-xl font-semibold mt-8 mb-4">Players</h2>
-      <ul>
-        {players.map((p) => (
-          <li key={p._id} className="mb-2 p-3 rounded shadow hover:bg-gray-100 transition">
-            <span className="font-medium">{p.player}</span>
-            <span className="text-gray-500 ml-2">({p.position})</span>
-            <span className="ml-2">{p.squad}</span>
-          </li>
-        ))}
-      </ul>
+    <main>
+      <Player />
+      <Features />
+
+      {/* Hot Players */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div className="flex items-end justify-between">
+          <h2 className="text-xl font-semibold">Hot Players</h2>
+          <a href="/players" className="text-sm text-blue-700 hover:underline">See all</a>
+        </div>
+
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+          {hotPlayers.map((p) => <PlayerCard key={p.id} player={p} />)}
+        </div>
+      </section>
     </main>
   );
 }
